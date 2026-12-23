@@ -24,12 +24,12 @@ The urgent switchboard fault at Workshop 01 appears first in the list. Team 1 ha
 
 ## Salon scheduling · Prototype
 
-**Can two stylists book the same chair?** I built a scheduling component that checks staff and equipment availability when a booking is made or moved. It also handles cancellations.
+**A stylist is free at 10:30. Is the chair free too?** I built a booking engine that checks staff and shared equipment together. In this example, the first client still has the chair for another 15 minutes. A 10:45 start works if the chair needs no turnaround time.
 
-| Example request | Expected result |
-| --- | --- |
-| 10:00–10:45 · Stylist A reserves chair 1 | Chair 1 is occupied until 10:45. |
-| 10:30–11:00 · Stylist B requests chair 1 | The first 15 minutes overlap. |
-| 10:45–11:15 · Stylist B requests chair 1 | The times fit if no reset time is required. |
+![Booking example. Stylist A uses the chair from 10:00 to 10:45. Stylist B’s 10:30 request overlaps by 15 minutes. Moving it to 10:45 avoids the conflict.](salon-chair.png)
 
-*The screenshots show real interfaces with test data. The salon example illustrates a scheduling rule in a project still in development. Source code and customer records stay private.*
+The harder case is a client moving an existing appointment. If the new time is taken, the client should still have their original booking.
+
+[See how I handled rescheduling, cancellations and conflicting requests](salon-scheduling.md)
+
+*ShopOS and field service screenshots use test data. The salon diagram illustrates a prototype with fictional bookings. Source code and customer records stay private.*
